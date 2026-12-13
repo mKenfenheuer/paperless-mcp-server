@@ -130,7 +130,7 @@ public sealed class DocumentTools(
         if (include_content)
         {
             var content = doc.Content ?? "";
-            details["content"] = content.Length > DefaultContentLength ? content[..DefaultContentLength] : content;
+            details["document_text"] = content.Length > DefaultContentLength ? content[..DefaultContentLength] : content;
             details["content_truncated"] = content.Length > DefaultContentLength;
         }
         return details;
@@ -160,7 +160,7 @@ public sealed class DocumentTools(
             ["truncated"] = end < content.Length,
         };
         if (end < content.Length) result["next_offset"] = end;
-        result["content"] = content.Substring(offset, length);
+        result["document_text"] = content.Substring(offset, length);
         return result;
     }
 
